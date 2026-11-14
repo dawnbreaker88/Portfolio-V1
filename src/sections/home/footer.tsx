@@ -51,7 +51,7 @@ export function Footer({ fullScreen = false }: FooterProps) {
       id="footer"
       className="relative w-full h-screen min-h-[100dvh] overflow-hidden flex flex-col justify-between bg-background border-t border-border/30 select-none"
     >
-      {/* Full-viewport Creation of Adam image with GPU-accelerated light transition */}
+      {/* Full-viewport Creation of Adam image with GPU-accelerated breathing reach */}
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.98 }}
         whileInView={{ opacity: 1, scale: 1 }}
@@ -59,25 +59,83 @@ export function Footer({ fullScreen = false }: FooterProps) {
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden flex items-center justify-center will-change-[transform,opacity]"
       >
-        {/* Light Mode: Native transparent graphite webp texture (zero blend-mode overhead) */}
-        <Image
-          src="/footer/graphite-hands-light.webp"
-          alt="Creation of Adam graphite hands sketch"
-          fill
-          priority={false}
-          sizes="100vw"
-          className="object-cover md:object-contain lg:object-cover w-full h-full object-center opacity-90 dark:hidden pointer-events-none"
-        />
+        {/* Adam's Hand (Left) — gentle breathing reach towards center */}
+        <motion.div
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  x: [0, 6, 0],
+                  y: [0, -2.5, 0],
+                  rotate: [0, 0.25, 0],
+                }
+          }
+          transition={{
+            duration: 6.5,
+            ease: "easeInOut",
+            repeat: Infinity,
+          }}
+          className="absolute inset-0 w-full h-full will-change-transform"
+        >
+          {/* Light Mode: Adam */}
+          <Image
+            src="/footer/adam-hand-light.webp"
+            alt="Adam's hand graphite sketch"
+            fill
+            priority={false}
+            sizes="100vw"
+            className="object-cover md:object-contain lg:object-cover w-full h-full object-center opacity-90 dark:hidden pointer-events-none"
+          />
 
-        {/* Dark Mode: Native transparent luminous chalk webp texture (zero blend-mode overhead) */}
-        <Image
-          src="/footer/graphite-hands-dark.webp"
-          alt="Creation of Adam graphite hands sketch"
-          fill
-          priority={false}
-          sizes="100vw"
-          className="object-cover md:object-contain lg:object-cover w-full h-full object-center opacity-85 hidden dark:block pointer-events-none"
-        />
+          {/* Dark Mode: Adam */}
+          <Image
+            src="/footer/adam-hand-dark.webp"
+            alt="Adam's hand graphite sketch"
+            fill
+            priority={false}
+            sizes="100vw"
+            className="object-cover md:object-contain lg:object-cover w-full h-full object-center opacity-85 hidden dark:block pointer-events-none"
+          />
+        </motion.div>
+
+        {/* God's Hand (Right) — gentle counter-breathing reach towards center */}
+        <motion.div
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  x: [0, -6, 0],
+                  y: [0, 2.5, 0],
+                  rotate: [0, -0.25, 0],
+                }
+          }
+          transition={{
+            duration: 6.5,
+            ease: "easeInOut",
+            repeat: Infinity,
+          }}
+          className="absolute inset-0 w-full h-full will-change-transform"
+        >
+          {/* Light Mode: God */}
+          <Image
+            src="/footer/god-hand-light.webp"
+            alt="God's hand graphite sketch"
+            fill
+            priority={false}
+            sizes="100vw"
+            className="object-cover md:object-contain lg:object-cover w-full h-full object-center opacity-90 dark:hidden pointer-events-none"
+          />
+
+          {/* Dark Mode: God */}
+          <Image
+            src="/footer/god-hand-dark.webp"
+            alt="God's hand graphite sketch"
+            fill
+            priority={false}
+            sizes="100vw"
+            className="object-cover md:object-contain lg:object-cover w-full h-full object-center opacity-85 hidden dark:block pointer-events-none"
+          />
+        </motion.div>
 
         {/* Subtle gradient vignette at bottom to guarantee pristine text legibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/30 to-transparent pointer-events-none" />

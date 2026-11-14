@@ -43,7 +43,7 @@ export function ContactView({ initialTopic, hasResendConfig = false }: ContactVi
         className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-foreground mb-8 transition-colors"
       >
         <Icon name="lucide:arrow-left" size={14} />
-        <span>Back to overview</span>
+        <span>Back to Home</span>
       </Link>
 
       <h1 className="font-display text-4xl sm:text-5xl font-normal text-foreground tracking-tight">
