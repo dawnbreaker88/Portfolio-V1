@@ -198,3 +198,8 @@ html.lenis body {
   from { background-size: 0% 100%; }
   to { background-size: 100% 100%; }
 }
+
+/* Hide SSR loader backdrop before paint on returning visits, subpages, and reduced motion */
+html:not([data-intro="pending"]):not([data-intro="active"]) [data-signature-loader-ssr] {
+  display: none !important;
+}

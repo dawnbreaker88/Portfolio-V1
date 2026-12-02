@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import * as opentype from "opentype.js";
 import { cn } from "@/lib/utils";
@@ -24,6 +24,14 @@ export interface SignatureProps {
   once?: boolean;
   /** Custom font URL to load */
   fontUrl?: string;
+  /** Allow clicking signature to replay stroke */
+  interactive?: boolean;
+  /** Keep fallback hidden while font parses (useful for splash loaders) */
+  hideFallback?: boolean;
+  /** Callback invoked after the final glyph stroke finishes */
+  onComplete?: () => void;
+  /** Callback invoked if font fails to load */
+  onError?: () => void;
 }
 
 interface ScheduledChar {
@@ -89,6 +97,10 @@ export function Signature({
   inView = true,
   once = true,
   fontUrl,
+  interactive = true,
+  hideFallback = false,
+  onComplete,
+  onError,
 }: SignatureProps) {
   const [items, setItems] = useState<ScheduledChar[]>([]);
   const [svgSize, setSvgSize] = useState<{ width: number; height: number }>({
@@ -100,6 +112,19 @@ export function Signature({
 
   const rawId = useId();
   const maskId = `sig-mask-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const [replayKey, setReplayKey] = useState(0);
+
+  const onCompleteRef = useRef(onComplete);
+  const onErrorRef = useRef(onError);
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+    onErrorRef.current = onError;
+  }, [onComplete, onError]);
+
+  const handleReplay = () => {
+    if (!interactive) return;
+    setReplayKey((k) => k + 1);
+  };
 
   useEffect(() => {
     let isCancelled = false;
@@ -212,6 +237,7 @@ export function Signature({
         if (!isCancelled) {
           setItems([]);
           setIsLoaded(false);
+          onErrorRef.current?.();
         }
       }
     }
@@ -222,6 +248,22 @@ export function Signature({
       isCancelled = true;
     };
   }, [text, fontSize, fontUrl, duration, delay]);
+
+  // Notify caller once the SVG handwriting stroke finishes (when not gated by scroll inView)
+  useEffect(() => {
+    if (!isLoaded || items.length === 0 || inView || !onCompleteRef.current) {
+      return;
+    }
+
+    const totalSec = shouldReduceMotion
+      ? 0
+      : Math.max(...items.map((item) => item.start + item.duration));
+    const timer = setTimeout(() => {
+      onCompleteRef.current?.();
+    }, Math.ceil(totalSec * 1000));
+
+    return () => clearTimeout(timer);
+  }, [isLoaded, items, inView, replayKey, shouldReduceMotion]);
 
   const maskVariants = {
     hidden: { pathLength: 0, opacity: 0, fillOpacity: 0 },
@@ -234,6 +276,7 @@ export function Signature({
       <span
         className={cn(
           "font-display text-4xl sm:text-5xl md:text-6xl font-normal text-foreground tracking-tight select-none inline-block",
+          hideFallback && "opacity-0",
           className
         )}
       >
@@ -244,11 +287,14 @@ export function Signature({
 
   return (
     <motion.svg
-      key={`${items.length}-${text}`}
+      key={`${items.length}-${text}-${replayKey}`}
+      onClick={interactive ? handleReplay : undefined}
+      data-cuelume-tap={interactive || undefined}
       viewBox={`0 0 ${svgSize.width} ${svgSize.height}`}
       fill="none"
       className={cn(
         "text-foreground overflow-visible select-none inline-block",
+        interactive && "cursor-pointer active:scale-[0.98] transition-transform duration-150",
         className
       )}
       initial="hidden"
@@ -258,6 +304,7 @@ export function Signature({
       role="img"
       aria-label={text}
     >
+      {interactive && <title>Click to replay signature</title>}
       <defs>
         <mask id={maskId} maskUnits="userSpaceOnUse">
           {items.map((item, i) => (

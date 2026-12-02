@@ -64,7 +64,7 @@ export function ProjectCard({
     router.push(`/projects/${project.slug}`);
   };
 
-  const maxVisibleIcons = 6;
+  const maxVisibleIcons = 4;
   const visibleStack = project.stack.slice(0, maxVisibleIcons);
   const remainingStack = project.stack.slice(maxVisibleIcons);
   const remainingCount = remainingStack.length;
@@ -239,15 +239,15 @@ export function ProjectCard({
         onMouseEnter={() => setIsHoveringAction(true)}
         onMouseLeave={() => setIsHoveringAction(false)}
       >
-        {/* Technology Icons with tooltips */}
-        <div className="flex items-center gap-1.5 sm:gap-2 text-muted-foreground">
+        {/* Technology Icons with tooltips & soft right-edge fade */}
+        <div className="flex items-center gap-1.5 sm:gap-2 text-muted-foreground min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,black_calc(100%-8px),transparent_100%)]">
           <TooltipProvider delay={100}>
             {visibleStack.map((tech) => (
               <Tooltip key={tech.name}>
                 <TooltipTrigger
                   delay={100}
                   render={
-                    <span className="inline-flex items-center justify-center size-5 text-muted-foreground/80 hover:text-foreground transition-colors cursor-pointer" />
+                    <span className="shrink-0 inline-flex items-center justify-center size-5 text-muted-foreground/80 hover:text-foreground transition-colors cursor-pointer" />
                   }
                 >
                   <Icon name={tech.icon} size={15} />
@@ -266,7 +266,7 @@ export function ProjectCard({
                 <TooltipTrigger
                   delay={100}
                   render={
-                    <span className="text-[11px] font-mono text-muted-foreground/70 hover:text-foreground px-1 py-0.5 rounded cursor-pointer transition-colors" />
+                    <span className="shrink-0 text-[11px] font-mono text-muted-foreground/70 hover:text-foreground px-1 py-0.5 rounded cursor-pointer transition-colors" />
                   }
                 >
                   +{remainingCount}
@@ -284,7 +284,7 @@ export function ProjectCard({
         </div>
 
         {/* Action Links (GitHub Repo + Live Project / Details) */}
-        <div className="flex items-center gap-2 shrink-0 z-30">
+        <div className="flex items-center gap-2 shrink-0 ml-auto z-30 whitespace-nowrap">
           {project.repoUrl && (
             <a
               href={ensureHttps(project.repoUrl)}
@@ -293,7 +293,7 @@ export function ProjectCard({
               onClick={(e) => e.stopPropagation()}
               onMouseEnter={() => setIsHoveringAction(true)}
               onMouseLeave={() => setIsHoveringAction(false)}
-              className="p-1 rounded text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              className="p-1 rounded text-muted-foreground hover:text-foreground transition-colors cursor-pointer shrink-0"
               title={`View ${project.title} source code on GitHub`}
               aria-label={`View ${project.title} source code on GitHub`}
             >
@@ -311,7 +311,7 @@ export function ProjectCard({
               }}
               onMouseEnter={() => setIsHoveringAction(true)}
               onMouseLeave={() => setIsHoveringAction(false)}
-              className="inline-flex items-center gap-1 text-xs font-sans font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer p-1 -m-1 rounded group/action"
+              className="inline-flex items-center gap-1 text-xs font-sans font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer p-1 -m-1 rounded group/action shrink-0 whitespace-nowrap"
               title={`Open ${project.title} external website in new tab`}
             >
               <span className="group-hover/action:underline decoration-muted-foreground/50 underline-offset-4">
@@ -320,7 +320,7 @@ export function ProjectCard({
               <Icon
                 name="lucide:arrow-up-right"
                 size={14}
-                className="transition-transform duration-300 group-hover/action:translate-x-0.5 group-hover/action:-translate-y-0.5"
+                className="transition-transform duration-300 group-hover/action:translate-x-0.5 group-hover/action:-translate-y-0.5 shrink-0"
               />
             </a>
           ) : (
@@ -332,7 +332,7 @@ export function ProjectCard({
               }}
               onMouseEnter={() => setIsHoveringAction(true)}
               onMouseLeave={() => setIsHoveringAction(false)}
-              className="inline-flex items-center gap-1 text-xs font-sans font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer p-1 -m-1 rounded group/action"
+              className="inline-flex items-center gap-1 text-xs font-sans font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer p-1 -m-1 rounded group/action shrink-0 whitespace-nowrap"
             >
               <span className="group-hover/action:underline decoration-muted-foreground/50 underline-offset-4">
                 View Details
@@ -340,7 +340,7 @@ export function ProjectCard({
               <Icon
                 name="lucide:arrow-right"
                 size={14}
-                className="transition-transform duration-300 group-hover/action:translate-x-0.5"
+                className="transition-transform duration-300 group-hover/action:translate-x-0.5 shrink-0"
               />
             </Link>
           )}

@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { easeExpoOut, defaultViewport } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export type SectionHeaderProps = {
@@ -16,6 +18,8 @@ export function SectionHeader({
   action,
   className,
 }: SectionHeaderProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <div
       className={cn(
@@ -23,18 +27,37 @@ export function SectionHeader({
         className
       )}
     >
-      <h2 className="font-display text-2xl sm:text-3xl text-foreground font-normal tracking-tight">
+      <motion.h2
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={defaultViewport}
+        transition={{ duration: 0.45, ease: easeExpoOut }}
+        className="font-display text-2xl sm:text-3xl text-foreground font-normal tracking-tight"
+      >
         {title}
-      </h2>
-      <div className="h-[1px] bg-border/60 flex-1 mx-4" aria-hidden="true" />
-      <div className="flex items-center gap-3 shrink-0">
+      </motion.h2>
+      <motion.div
+        initial={shouldReduceMotion ? false : { scaleX: 0, opacity: 0 }}
+        whileInView={{ scaleX: 1, opacity: 1 }}
+        viewport={defaultViewport}
+        transition={{ duration: 0.65, delay: 0.08, ease: easeExpoOut }}
+        className="h-[1px] bg-border/60 flex-1 mx-4 origin-left"
+        aria-hidden="true"
+      />
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0, x: -6 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={defaultViewport}
+        transition={{ duration: 0.45, delay: 0.12, ease: easeExpoOut }}
+        className="flex items-center gap-3 shrink-0"
+      >
         {action}
         {index && (
           <span className="font-mono text-xs sm:text-sm text-muted-foreground tracking-widest">
             {index}
           </span>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }

@@ -1,11 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { useLenis } from "lenis/react";
 import { site } from "@/data/site";
 import { PixelCanvas } from "@/components/ui/pixel-canvas";
 import { Signature } from "@/components/ui/signature";
+import { Icon } from "@/components/shared/icon";
 const contactLinks = [
   {
     name: "Email",
@@ -35,6 +37,26 @@ export type FooterProps = {
 
 export function Footer({ fullScreen = false }: FooterProps) {
   const shouldReduceMotion = useReducedMotion();
+  const lenis = useLenis();
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const handleBackToTop = () => {
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 1.4 });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleEmailClick = async () => {
+    try {
+      await navigator.clipboard.writeText("vankaprabhath@gmail.com");
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      // standard mailto fallback is handled by the <a> href
+    }
+  };
 
   // Minimal footer for subpages (/projects, /blog, /favorites)
   if (!fullScreen) {
@@ -180,33 +202,53 @@ export function Footer({ fullScreen = false }: FooterProps) {
 
           {/* Bottom Right: Contact Links */}
           <div className="flex flex-wrap sm:grid sm:grid-cols-2 gap-x-8 gap-y-3.5 shrink-0">
-            {contactLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                target={link.external ? "_blank" : undefined}
-                rel={link.external ? "noopener noreferrer" : undefined}
-                data-cuelume-tap
-                className="group inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm text-foreground/80 hover:text-foreground transition-colors cursor-pointer select-none"
-              >
-                <span>{link.name}</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-block text-muted-foreground/60 group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
+            {contactLinks.map((link) => {
+              const isEmail = link.name === "Email";
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
+                  onClick={isEmail ? handleEmailClick : undefined}
+                  data-cuelume-tap
+                  className="group inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm text-foreground/80 hover:text-foreground transition-colors cursor-pointer select-none"
+                  title={isEmail ? "Click to open email or copy address to clipboard" : undefined}
                 >
-                  ↗
-                </span>
-              </a>
-            ))}
+                  <span>{isEmail && emailCopied ? "Copied!" : link.name}</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block text-muted-foreground/60 group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
+                  >
+                    {isEmail && emailCopied ? "✓" : "↗"}
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
 
-        {/* Minimal Copyright */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-muted-foreground/60 font-mono text-xs">
+        {/* Minimal Copyright & Back to Top Glide Button */}
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-muted-foreground/60 font-mono text-xs">
           <p>© 2026 {site.name}</p>
-          <p className="text-[11px] text-muted-foreground/40 hidden sm:block">
-            Collecting ideas, occasionally executing them.
-          </p>
+          <div className="flex items-center gap-5">
+            <p className="text-[11px] text-muted-foreground/40 hidden sm:block">
+              Collecting ideas, occasionally executing them.
+            </p>
+            <button
+              type="button"
+              onClick={handleBackToTop}
+              className="inline-flex items-center gap-1 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors cursor-pointer group/top"
+              aria-label="Scroll back to top of page"
+            >
+              <span>Back to top</span>
+              <Icon
+                name="lucide:arrow-up"
+                size={13}
+                className="transition-transform duration-200 group-hover/top:-translate-y-0.5"
+              />
+            </button>
+          </div>
         </div>
       </motion.div>
     </footer>

@@ -3,6 +3,7 @@ import { fontDisplay, fontSans, fontMono } from "@/lib/fonts";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/providers";
 import { TopBar } from "@/components/layout/top-bar";
+import { SignatureLoader } from "@/components/layout/signature-loader";
 import { site } from "@/data/site";
 import { socials } from "@/data/socials";
 import "./globals.css";
@@ -10,10 +11,10 @@ import "./globals.css";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ? process.env.NEXT_PUBLIC_SITE_URL
   : process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
-  : site.url;
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : site.url;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -92,6 +93,18 @@ export default function RootLayout({
       className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable} antialiased [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
     >
       <head>
+        <link
+          rel="preload"
+          href="/LastoriaBoldRegular.otf"
+          as="fetch"
+          crossOrigin="anonymous"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{if(window.location.pathname==="/"&&!sessionStorage.getItem("prabhath-intro-seen")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.intro="pending";}}catch(e){}})();',
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -103,6 +116,7 @@ export default function RootLayout({
       >
         <Analytics />
         <Providers>
+          <SignatureLoader />
           <TopBar />
           {children}
           <Analytics />

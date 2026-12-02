@@ -1,9 +1,15 @@
+"use client";
+
 import React from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { experience } from "@/data/experience";
 import { copy } from "@/data/copy";
 import { SectionHeader } from "@/components/layout/section-header";
+import { easeExpoOut, defaultViewport } from "@/lib/motion";
 
 export function ExperienceSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="experience" aria-labelledby="experience-heading" className="mb-20 sm:mb-24">
       <SectionHeader
@@ -11,12 +17,42 @@ export function ExperienceSection() {
         index={copy.sections.experience.index}
       />
 
-      <div className="relative pl-6 space-y-8 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[1px] before:bg-border/60">
+      <div className="relative pl-6 space-y-8">
+        {/* Animated vertical timeline rail */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { scaleY: 0 }}
+          whileInView={{ scaleY: 1 }}
+          viewport={defaultViewport}
+          transition={{ duration: 0.7, ease: easeExpoOut }}
+          className="absolute left-2 top-2 bottom-2 w-[1px] bg-border/60 origin-top"
+          aria-hidden="true"
+        />
+
         {experience.map((item, index) => (
-          <div key={index} className="relative group text-left">
-            {/* Timeline Dot */}
-            <div
-              className="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-foreground border-2 border-background ring-2 ring-border/50"
+          <motion.div
+            key={index}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={defaultViewport}
+            transition={{
+              duration: 0.5,
+              delay: index * 0.08,
+              ease: easeExpoOut,
+            }}
+            className="relative group text-left"
+          >
+            {/* Timeline Dot: Centered on the 8px vertical rule (24px pl - 22px = 2px, + 6px radius = 8px) */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { scale: 0 }}
+              whileInView={{ scale: 1 }}
+              viewport={defaultViewport}
+              transition={{
+                type: "spring",
+                stiffness: 350,
+                damping: 22,
+                delay: index * 0.08 + 0.06,
+              }}
+              className="absolute -left-[22px] top-1.5 w-3 h-3 rounded-full bg-foreground border-2 border-background ring-2 ring-border/50 transition-all duration-200 group-hover:scale-125 group-hover:ring-foreground/30"
               aria-hidden="true"
             />
 
@@ -41,7 +77,7 @@ export function ExperienceSection() {
                 <li key={pIdx}>{point}</li>
               ))}
             </ul>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>

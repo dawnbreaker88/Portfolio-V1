@@ -2,10 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { site } from "@/data/site";
 import { copy } from "@/data/copy";
 import { SectionHeader } from "@/components/layout/section-header";
 import { Icon } from "@/components/shared/icon";
+import { easeExpoOut, defaultViewport } from "@/lib/motion";
 import {
   ContributionGraph,
   ContributionGraphCalendar,
@@ -17,6 +19,7 @@ import {
 import type { GitHubContributionData } from "@/types";
 
 export function GithubActivitySection() {
+  const shouldReduceMotion = useReducedMotion();
   const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
   const [data, setData] = useState<GitHubContributionData | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -76,21 +79,14 @@ export function GithubActivitySection() {
         action={profileAction}
       />
 
-      {/* Summary Stat Chips */}
-      <div className="flex flex-wrap items-center gap-2 mb-4 text-xs font-mono text-left">
-        {/* <span className="px-2.5 py-1 rounded-full border border-border/80 bg-card/70 text-foreground font-medium shadow-2xs">
-          {status === "success" && data
-            ? `${data.totalContributions.toLocaleString()} contributions`
-            : status === "loading"
-            ? "Syncing GitHub data..."
-            : "GitHub Activity"}
-        </span> */}
-       
-       
-      </div>
-
       {/* Contribution Heatmap Container with Horizontal Scroll & Mobile Swipe Cue */}
-      <div className="relative group/heatmap">
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={defaultViewport}
+        transition={{ duration: 0.5, ease: easeExpoOut }}
+        className="relative group/heatmap"
+      >
         <div className="p-4 sm:p-5 rounded-2xl border border-border/70 bg-card/40 backdrop-blur-sm overflow-x-auto text-left scrollbar-none">
         {status === "loading" && (
           <div className="w-full flex flex-col gap-3 min-w-[720px] select-none py-1">
@@ -213,7 +209,7 @@ export function GithubActivitySection() {
           <span>← Scroll for full year</span>
           <span>Recent activity →</span>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

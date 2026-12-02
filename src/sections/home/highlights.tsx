@@ -1,12 +1,18 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { highlights } from "@/data/highlights";
 import { copy } from "@/data/copy";
 import { SectionHeader } from "@/components/layout/section-header";
 import { Icon } from "@/components/shared/icon";
+import { easeExpoOut, defaultViewport } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export function HighlightsSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   if (!highlights || highlights.length === 0) {
     return null;
   }
@@ -68,27 +74,47 @@ export function HighlightsSection() {
 
           if (item.link) {
             return (
-              <Link
+              <motion.div
                 key={idx}
-                href={item.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cuelume-tap
-                data-cuelume-emphasis="subtle"
-                className="group block py-5 first:pt-0 last:pb-0 transition-colors text-left"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={defaultViewport}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.06,
+                  ease: easeExpoOut,
+                }}
+                className="py-5 first:pt-0 last:pb-0"
               >
-                {content}
-              </Link>
+                <Link
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cuelume-tap
+                  data-cuelume-emphasis="subtle"
+                  className="group block px-2 -mx-2 py-1 -my-1 rounded-xl transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted/20"
+                >
+                  {content}
+                </Link>
+              </motion.div>
             );
           }
 
           return (
-            <div
+            <motion.div
               key={idx}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={defaultViewport}
+              transition={{
+                duration: 0.45,
+                delay: idx * 0.06,
+                ease: easeExpoOut,
+              }}
               className="block py-5 first:pt-0 last:pb-0 text-left"
             >
               {content}
-            </div>
+            </motion.div>
           );
         })}
       </div>

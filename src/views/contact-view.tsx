@@ -16,8 +16,19 @@ export type ContactViewProps = {
 
 export function ContactView({ initialTopic, hasResendConfig = false }: ContactViewProps) {
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
   const emailItem = socials.find((s) => s.name === "Email");
-  const emailAddress = emailItem?.handle || "prabhath@example.com";
+  const emailAddress = emailItem?.handle || "vankaprabhath@gmail.com";
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${emailAddress}`;
+    }
+  };
 
   const matchedWord = initialTopic
     ? copy.cta.words.find((w) => w.topic.toLowerCase() === initialTopic.toLowerCase())
@@ -158,17 +169,39 @@ export function ContactView({ initialTopic, hasResendConfig = false }: ContactVi
               </p>
             )}
           </div>
-          <a
-            href={emailHref}
-            data-cuelume-tap
-            className={cn(
-              buttonVariants({ variant: "default" }),
-              "rounded-full font-mono text-xs px-5 inline-flex items-center gap-2 shrink-0 self-start sm:self-center cursor-pointer"
-            )}
-          >
-            <Icon name="lucide:mail" size={14} />
-            <span>Send by email</span>
-          </a>
+          <div className="flex items-center gap-2.5 shrink-0 self-start sm:self-center">
+            {/* Copy Email Button with Animated State */}
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              data-cuelume-tap
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "rounded-full font-mono text-xs px-3.5 py-2 inline-flex items-center gap-1.5 cursor-pointer border-border/80 hover:bg-muted/60 transition-all duration-150"
+              )}
+              title="Copy email to clipboard"
+            >
+              <Icon
+                name={copied ? "lucide:check" : "lucide:copy"}
+                size={13}
+                className={copied ? "text-emerald-500" : "text-muted-foreground"}
+              />
+              <span>{copied ? "Copied!" : "Copy"}</span>
+            </button>
+
+            {/* Direct Mailto Link */}
+            <a
+              href={emailHref}
+              data-cuelume-tap
+              className={cn(
+                buttonVariants({ variant: "default" }),
+                "rounded-full font-mono text-xs px-4 py-2 inline-flex items-center gap-1.5 cursor-pointer"
+              )}
+            >
+              <Icon name="lucide:mail" size={13} />
+              <span>Send by email</span>
+            </a>
+          </div>
         </div>
       )}
 

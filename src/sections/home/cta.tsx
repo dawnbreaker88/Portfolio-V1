@@ -2,10 +2,11 @@
 
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import Link from "next/link";
-import { useReducedMotion } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { copy } from "@/data/copy";
 import { WordSwap, WordSwapDots } from "@/components/shared/word-swap";
 import { Magnetic } from "@/components/shared/magnetic";
+import { easeExpoOut, defaultViewport } from "@/lib/motion";
 import {
   Tooltip,
   TooltipTrigger,
@@ -50,7 +51,13 @@ export function CtaSection() {
 
   return (
     <section id="cta" aria-labelledby="cta-heading" className="w-full mb-16 sm:mb-20">
-      <div className="relative w-full rounded-[16px] border border-border bg-card p-6 sm:p-[28px] shadow-xs text-left">
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={defaultViewport}
+        transition={{ duration: 0.55, ease: easeExpoOut }}
+        className="relative w-full rounded-[16px] border border-border bg-card p-6 sm:p-[28px] shadow-xs text-left"
+      >
         {/* Optional Availability Pill */}
         {availability?.label && (
           <div className="mb-4">
@@ -120,9 +127,18 @@ export function CtaSection() {
                 "transition-all duration-200 shadow-sm hover:shadow-md active:scale-98 cursor-pointer select-none"
               )}
             >
-              <span>
-                {buttonHovered ? copy.cta.buttonHover : copy.cta.buttonDefault}
-              </span>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={buttonHovered ? "hover" : "default"}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.16, ease: easeExpoOut }}
+                  className="inline-block"
+                >
+                  {buttonHovered ? copy.cta.buttonHover : copy.cta.buttonDefault}
+                </motion.span>
+              </AnimatePresence>
               <span
                 aria-hidden="true"
                 className="inline-block transition-transform duration-200 group-hover:translate-x-1"
@@ -141,7 +157,7 @@ export function CtaSection() {
             className="self-start sm:self-center"
           />
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

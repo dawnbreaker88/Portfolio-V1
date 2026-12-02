@@ -27,13 +27,13 @@ export function ProfileSection() {
     setAvatarIndex((prev) => (prev + 1) % avatarList.length);
   };
 
-  // Automatically cycle tagline every 5 seconds
+  // Automatically cycle tagline every 5 seconds for optimal reading comprehension
   useEffect(() => {
     if (taglines.length <= 1) return;
 
     const timer = setInterval(() => {
       setTaglineIndex((prev) => (prev + 1) % taglines.length);
-    }, 3000);
+    }, 5000);
 
     return () => clearInterval(timer);
   }, [taglines.length]);

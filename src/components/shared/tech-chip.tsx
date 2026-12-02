@@ -16,6 +16,7 @@ export function TechChip({ name, icon, className }: TechChipProps) {
 
   return (
     <motion.div
+      layout={shouldReduceMotion ? undefined : "position"}
       whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.02 }}
       whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
       transition={{ type: "spring", stiffness: 400, damping: 25 }}

@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { techStack } from "@/data/tech-stack";
 import { copy } from "@/data/copy";
 import { SectionHeader } from "@/components/layout/section-header";
 import { TechChip } from "@/components/shared/tech-chip";
+import { springSnappy } from "@/lib/motion";
 import type { TechItemGroup } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +24,7 @@ const TABS: { id: FilterTab; label: string }[] = [
 
 export function TechStackSection() {
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
+  const shouldReduceMotion = useReducedMotion();
 
   const getTabCount = (id: FilterTab) => {
     if (id === "all") return techStack.length;
@@ -53,16 +56,23 @@ export function TechStackSection() {
               data-cuelume-emphasis="subtle"
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "px-3 py-1 rounded-full text-xs font-mono transition-all duration-150 shrink-0 cursor-pointer select-none inline-flex items-center",
+                "relative px-3 py-1 rounded-full text-xs font-mono transition-colors duration-150 shrink-0 cursor-pointer select-none inline-flex items-center",
                 isActive
-                  ? "bg-foreground text-background font-medium shadow-sm"
+                  ? "text-background font-medium"
                   : "bg-card/40 dark:bg-[#111113]/60 text-muted-foreground hover:text-foreground border border-border/60 dark:border-white/10 hover:border-border-strong dark:hover:border-white/20 hover:bg-muted/40 dark:hover:bg-[#18181b]/80"
               )}
             >
-              <span>{tab.label}</span>
+              {isActive && (
+                <motion.div
+                  layoutId="activeTechFilter"
+                  transition={springSnappy}
+                  className="absolute inset-0 rounded-full bg-foreground shadow-sm"
+                />
+              )}
+              <span className="relative z-10">{tab.label}</span>
               <span
                 className={cn(
-                  "ml-1.5 text-[10px] font-mono px-1 rounded-full",
+                  "relative z-10 ml-1.5 text-[10px] font-mono px-1 rounded-full",
                   isActive
                     ? "bg-background/25 text-background"
                     : "text-muted-foreground/70"
@@ -75,11 +85,22 @@ export function TechStackSection() {
         })}
       </div>
 
-      {/* Tech Chips Grid */}
+      {/* Tech Chips Grid with layout morphing */}
       <div className="flex flex-wrap gap-2.5">
-        {filteredItems.map((item) => (
-          <TechChip key={item.name} name={item.name} icon={item.icon} />
-        ))}
+        <AnimatePresence mode="popLayout">
+          {filteredItems.map((item) => (
+            <motion.div
+              key={item.name}
+              layout={shouldReduceMotion ? undefined : "position"}
+              initial={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.92 }}
+              transition={{ duration: 0.2 }}
+            >
+              <TechChip name={item.name} icon={item.icon} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
     </section>
   );
