@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/providers";
 import { TopBar } from "@/components/layout/top-bar";
 import { SignatureLoader } from "@/components/layout/signature-loader";
+import { ProgressiveScrollBlur } from "@/components/layout/progressive-blur";
 import { site } from "@/data/site";
 import { socials } from "@/data/socials";
 import "./globals.css";
@@ -119,6 +120,7 @@ export default function RootLayout({
           <SignatureLoader />
           <TopBar />
           {children}
+          <ProgressiveScrollBlur />
           <Analytics />
         </Providers>
       </body>

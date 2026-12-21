@@ -7,14 +7,12 @@ import { cn } from "@/lib/utils";
 
 export type SectionHeaderProps = {
   title: string;
-  index?: string;
   action?: React.ReactNode;
   className?: string;
 };
 
 export function SectionHeader({
   title,
-  index,
   action,
   className,
 }: SectionHeaderProps) {
@@ -27,37 +25,48 @@ export function SectionHeader({
         className
       )}
     >
-      <motion.h2
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-        whileInView={{ opacity: 1, y: 0 }}
+      <motion.span
+        initial={shouldReduceMotion ? false : "hidden"}
+        whileInView="visible"
         viewport={defaultViewport}
-        transition={{ duration: 0.45, ease: easeExpoOut }}
-        className="font-display text-2xl sm:text-3xl text-foreground font-normal tracking-tight"
+        className="overflow-hidden"
       >
-        {title}
-      </motion.h2>
+        <motion.h2
+          variants={{
+            hidden: { y: "105%", opacity: 0 },
+            visible: {
+              y: "0%",
+              opacity: 1,
+              transition: { duration: 0.58, ease: easeExpoOut },
+            },
+          }}
+          className="font-display text-2xl sm:text-3xl text-foreground font-normal tracking-tight will-change-transform"
+        >
+          {title}
+        </motion.h2>
+      </motion.span>
       <motion.div
         initial={shouldReduceMotion ? false : { scaleX: 0, opacity: 0 }}
         whileInView={{ scaleX: 1, opacity: 1 }}
         viewport={defaultViewport}
         transition={{ duration: 0.65, delay: 0.08, ease: easeExpoOut }}
-        className="h-[1px] bg-border/60 flex-1 mx-4 origin-left"
+        className={cn(
+          "h-[1px] bg-border/60 flex-1 origin-left",
+          action ? "mx-4" : "ml-4"
+        )}
         aria-hidden="true"
       />
-      <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0, x: -6 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={defaultViewport}
-        transition={{ duration: 0.45, delay: 0.12, ease: easeExpoOut }}
-        className="flex items-center gap-3 shrink-0"
-      >
-        {action}
-        {index && (
-          <span className="font-mono text-xs sm:text-sm text-muted-foreground tracking-widest">
-            {index}
-          </span>
-        )}
-      </motion.div>
+      {action && (
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, x: -6 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={defaultViewport}
+          transition={{ duration: 0.45, delay: 0.12, ease: easeExpoOut }}
+          className="flex items-center gap-3 shrink-0"
+        >
+          {action}
+        </motion.div>
+      )}
     </div>
   );
 }

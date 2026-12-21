@@ -75,7 +75,6 @@ export function GithubActivitySection() {
     <section id="github-activity" aria-labelledby="github-activity-heading" className="mb-20 sm:mb-24">
       <SectionHeader
         title={copy.sections.githubActivity.title}
-        index={copy.sections.githubActivity.index}
         action={profileAction}
       />
 
@@ -87,7 +86,7 @@ export function GithubActivitySection() {
         transition={{ duration: 0.5, ease: easeExpoOut }}
         className="relative group/heatmap"
       >
-        <div className="p-4 sm:p-5 rounded-2xl border border-border/70 bg-card/40 backdrop-blur-sm overflow-x-auto text-left scrollbar-none">
+        <div className="p-4 sm:p-5 rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none overflow-x-auto text-left scrollbar-none">
         {status === "loading" && (
           <div className="w-full flex flex-col gap-3 min-w-[720px] select-none py-1">
             {/* Header row skeleton */}

@@ -40,7 +40,6 @@ export function TechStackSection() {
     <section id="tech-stack" aria-labelledby="tech-stack-heading" className="mb-20 sm:mb-24">
       <SectionHeader
         title={copy.sections.techStack.title}
-        index={copy.sections.techStack.index}
       />
 
       {/* Tabs Filter Bar with Mobile Scroll Hint Mask */}
@@ -59,7 +58,7 @@ export function TechStackSection() {
                 "relative px-3 py-1 rounded-full text-xs font-mono transition-colors duration-150 shrink-0 cursor-pointer select-none inline-flex items-center",
                 isActive
                   ? "text-background font-medium"
-                  : "bg-card/40 dark:bg-[#111113]/60 text-muted-foreground hover:text-foreground border border-border/60 dark:border-white/10 hover:border-border-strong dark:hover:border-white/20 hover:bg-muted/40 dark:hover:bg-[#18181b]/80"
+                  : "bg-card text-muted-foreground hover:text-foreground border border-border hover:border-border-strong hover:bg-secondary/60"
               )}
             >
               {isActive && (

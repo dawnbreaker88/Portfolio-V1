@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Icon } from "@/components/shared/icon";
+import SquigglyArrow from "@/components/ui/squiggle-arrow";
 import { FavoritesShelf } from "@/sections/favorites/favorites-shelf";
 import { copy } from "@/data/copy";
 import { CATEGORY_CONFIG, favoriteProfiles } from "@/data/favorites";
@@ -64,6 +65,19 @@ export function FavoritesView({ favorites }: FavoritesViewProps) {
             >
               <Icon name="simple-icons:spotify" size={18} />
             </a>
+            <div className="hidden min-[420px]:inline-flex items-center gap-2 pl-1.5 select-none pointer-events-none">
+              <SquigglyArrow
+                direction="left"
+                variant="wavy"
+                width={78}
+                height={38}
+                strokeWidth={3}
+                className="text-foreground/65 shrink-0"
+              />
+              <span className="font-mono text-xs text-muted-foreground tracking-wide whitespace-nowrap">
+                check out more
+              </span>
+            </div>
           </div>
         </div>
         <p className="font-mono text-xs sm:text-sm text-muted-foreground leading-relaxed">

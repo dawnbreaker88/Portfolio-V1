@@ -12,7 +12,7 @@ import { buttonVariants } from "@/components/ui/button";
 import type { Project } from "@/types";
 import { cn, ensureHttps } from "@/lib/utils";
 
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 
 export type ProjectDialogProps = {
   project: Project | null;
@@ -95,7 +95,7 @@ export function ProjectDialog({
             onClick={(e) => e.stopPropagation()}
             className={cn(
               "relative w-full max-w-3xl my-auto rounded-[20px] overflow-hidden",
-              "border border-border/80 bg-background/95 dark:bg-[#0c0d12]/95 backdrop-blur-2xl shadow-2xl",
+              "border border-black/[0.08] dark:border-white/[0.14] bg-white/80 dark:bg-[#0c0d12]/78 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_24px_60px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_28px_70px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]",
               "flex flex-col max-h-[90vh] text-foreground text-left"
             )}
           >

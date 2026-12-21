@@ -89,9 +89,10 @@ export function ProjectCard({
       onClick={handleCardClick}
       className={cn(
         "group relative flex flex-col justify-between h-full rounded-[18px] p-3 sm:p-3.5",
-        "border border-border/70 dark:border-white/10 bg-card/60 dark:bg-[#111113]/80 backdrop-blur-sm",
+        "border border-border bg-card",
+        "shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.3)]",
         "text-card-foreground text-left cursor-pointer select-none",
-        "transition-all duration-300 hover:border-border-strong dark:hover:border-white/20 hover:shadow-xl dark:hover:shadow-black/60",
+        "transition-all duration-300 hover:border-border-strong hover:shadow-md dark:hover:shadow-black/50",
         "focus-within:ring-2 focus-within:ring-ring focus-within:border-border-strong",
         className
       )}
@@ -170,8 +171,8 @@ export function ProjectCard({
               hover: shouldReduceMotion
                 ? { scale: 1 }
                 : {
-                    scale: 0.85,
-                  },
+                  scale: 0.85,
+                },
             }}
             transition={{
               duration: 0.35,

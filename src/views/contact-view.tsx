@@ -86,7 +86,7 @@ export function ContactView({ initialTopic, hasResendConfig = false }: ContactVi
 
       {/* Main Interaction: Form (if Resend configured) OR "Send by email" card */}
       {hasResendConfig ? (
-        <div className="mt-6 p-6 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-md">
+        <div className="mt-6 p-6 rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none">
           {formSubmitted ? (
             <div className="text-center py-8">
               <Icon name="lucide:check-circle" size={32} className="mx-auto text-emerald-500 mb-2" />
@@ -157,7 +157,7 @@ export function ContactView({ initialTopic, hasResendConfig = false }: ContactVi
         </div>
       ) : (
         /* Hidden Form Fallback: Send by email button with mailto containing encoded topic & starter text */
-        <div className="mt-6 p-6 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-6 p-6 rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="min-w-0 pr-2">
             <span className="font-mono text-xs text-muted-foreground">Direct Email</span>
             <p className="font-mono text-sm text-foreground mt-0.5">

@@ -23,8 +23,9 @@ export function TechChip({ name, icon, className }: TechChipProps) {
       data-cuelume-tap
       className={cn(
         "group relative inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl cursor-default select-none",
-        "border border-border/70 dark:border-white/10",
-        "bg-card/70 dark:bg-[#111113]/80 backdrop-blur-md",
+        "border border-border",
+        "bg-card",
+        "shadow-[0_1px_2px_rgba(0,0,0,0.02)] dark:shadow-none",
         "text-muted-foreground",
         // Invert on hover: turn BLACK in light mode, turn WHITE in dark mode
         "hover:bg-black hover:text-white hover:border-black hover:shadow-md hover:shadow-black/15",

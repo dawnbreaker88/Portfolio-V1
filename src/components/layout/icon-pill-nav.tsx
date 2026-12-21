@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from "react";
 import { useLenis } from "lenis/react";
 import {
   motion,
-  AnimatePresence,
   useScroll,
   useMotionValueEvent,
   useReducedMotion,
@@ -15,13 +14,15 @@ export function IconPillNav() {
   const [activeSection, setActiveSection] = useState<string>("home");
   const [isVisible, setIsVisible] = useState<boolean>(true);
   const lastScrollY = useRef<number>(0);
+  const accumulatedDown = useRef<number>(0);
+  const accumulatedUp = useRef<number>(0);
   const shouldReduceMotion = useReducedMotion();
   const lenis = useLenis();
   const { scrollY } = useScroll();
 
-  // Scroll direction and footer proximity detection:
-  // - When scrolling down into the footer, hide the side dock navbar.
-  // - When scrolling up, reveal the side dock navbar.
+  // Scroll direction and footer proximity detection with smooth hysteresis:
+  // - When scrolling down into the footer, softly slide & fade out the side dock navbar.
+  // - When scrolling up, slide smoothly back into view without unmounting the dock.
   useMotionValueEvent(scrollY, "change", (latest) => {
     const diff = latest - lastScrollY.current;
     lastScrollY.current = latest;
@@ -34,22 +35,29 @@ export function IconPillNav() {
     const isAtFooter = rect.top <= window.innerHeight * 0.8;
 
     if (isAtFooter) {
-      if (diff > 2) {
-        // Scrolling down into / within footer -> disappear
-        setIsVisible(false);
-      } else if (diff < -2) {
-        // Scrolling up -> appear
-        setIsVisible(true);
+      if (diff > 0) {
+        accumulatedUp.current = 0;
+        accumulatedDown.current += diff;
+        if (accumulatedDown.current > 24) {
+          setIsVisible(false);
+        }
+      } else if (diff < 0) {
+        accumulatedDown.current = 0;
+        accumulatedUp.current += Math.abs(diff);
+        if (accumulatedUp.current > 18) {
+          setIsVisible(true);
+        }
       }
     } else {
-      // Above footer -> keep visible
+      accumulatedDown.current = 0;
+      accumulatedUp.current = 0;
       setIsVisible(true);
     }
   });
 
   // Initial check on mount in case the page is loaded/refreshed already at the footer
   useEffect(() => {
-    const checkInitialPosition = () => {
+    const id = requestAnimationFrame(() => {
       const footer = document.getElementById("footer");
       if (footer) {
         const rect = footer.getBoundingClientRect();
@@ -57,8 +65,8 @@ export function IconPillNav() {
           setIsVisible(false);
         }
       }
-    };
-    checkInitialPosition();
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   // Active section tracking with IntersectionObserver
@@ -116,24 +124,27 @@ export function IconPillNav() {
   return (
     /* Desktop AppDock on Right Edge (Hidden on mobile/tablet, moved to TopBar collapse list) */
     <div className="fixed right-4 sm:right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:block select-none pointer-events-none">
-      <AnimatePresence>
-        {isVisible && (
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 28 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 28 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-auto"
-          >
-            <AppDock
-              orientation="vertical"
-              items={DEFAULT_ITEMS}
-              activeId={activeSection}
-              onSelect={scrollTo}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <motion.div
+        initial={false}
+        animate={
+          shouldReduceMotion
+            ? { opacity: isVisible ? 1 : 0 }
+            : {
+                opacity: isVisible ? 1 : 0,
+                x: isVisible ? 0 : 18,
+              }
+        }
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        aria-hidden={!isVisible}
+        className={isVisible ? "pointer-events-auto" : "pointer-events-none"}
+      >
+        <AppDock
+          orientation="vertical"
+          items={DEFAULT_ITEMS}
+          activeId={activeSection}
+          onSelect={scrollTo}
+        />
+      </motion.div>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { copy } from "@/data/copy";
 import { WordSwap, WordSwapDots } from "@/components/shared/word-swap";
 import { Magnetic } from "@/components/shared/magnetic";
+import { MaskedReveal } from "@/components/shared/masked-reveal";
 import { easeExpoOut, defaultViewport } from "@/lib/motion";
 import {
   Tooltip,
@@ -56,7 +57,7 @@ export function CtaSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={defaultViewport}
         transition={{ duration: 0.55, ease: easeExpoOut }}
-        className="relative w-full rounded-[16px] border border-border bg-card p-6 sm:p-[28px] shadow-xs text-left"
+        className="relative w-full rounded-[16px] border border-border bg-card p-6 sm:p-[28px] shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none text-left"
       >
         {/* Optional Availability Pill */}
         {availability?.label && (
@@ -66,7 +67,7 @@ export function CtaSection() {
                 <TooltipTrigger
                   delay={0}
                   aria-label={`Availability: ${availability.label}${availability.tip ? `. ${availability.tip}` : ""}`}
-                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border/80 bg-muted/40 backdrop-blur-sm text-[13px] font-mono text-foreground/85 cursor-default select-none hover:border-border-strong hover:bg-muted/60 transition-colors focus-visible:ring-1 focus-visible:ring-ring outline-none"
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-secondary/70 text-[13px] font-mono text-foreground/85 cursor-default select-none hover:border-border-strong hover:bg-secondary transition-colors focus-visible:ring-1 focus-visible:ring-ring outline-none"
                 >
                   <span
                     className={cn(
@@ -91,21 +92,23 @@ export function CtaSection() {
           </div>
         )}
 
-        {/* Headline with Inline Word Swap */}
-        <h2
-          id="cta-heading"
-          className="font-display text-2xl sm:text-3xl md:text-4xl font-normal text-foreground tracking-tight leading-tight"
-        >
-          <span>{copy.cta.headlinePrefix}</span>
-          <WordSwap
-            activeIndex={activeIndex}
-            onActiveIndexChange={setActiveIndex}
-            isPaused={isPaused}
-            onPause={handlePause}
-            onResume={handleResume}
-          />
-          {/* <span>{copy.cta.headlineSuffix}</span> */}
-        </h2>
+        {/* Headline with Masked Reveal + Inline Word Swap */}
+        <MaskedReveal>
+          <h2
+            id="cta-heading"
+            className="font-display text-2xl sm:text-3xl md:text-4xl font-normal text-foreground tracking-tight leading-tight"
+          >
+            <span>{copy.cta.headlinePrefix}</span>
+            <WordSwap
+              activeIndex={activeIndex}
+              onActiveIndexChange={setActiveIndex}
+              isPaused={isPaused}
+              onPause={handlePause}
+              onResume={handleResume}
+            />
+            {/* <span>{copy.cta.headlineSuffix}</span> */}
+          </h2>
+        </MaskedReveal>
 
         {/* Subline */}
         <p className="font-mono text-sm text-muted-foreground mt-3 max-w-lg leading-relaxed">

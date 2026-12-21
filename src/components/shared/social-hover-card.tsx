@@ -38,14 +38,14 @@ export function SocialHoverCard({
         variant === "pill"
           ? cn(
               "group flex items-center gap-3 px-4 py-2.5 rounded-full",
-              "border border-border/80 hover:border-border-strong bg-card/60 backdrop-blur-sm text-foreground/80 hover:text-foreground hover:bg-muted/60",
+              "border border-border hover:border-border-strong bg-card text-foreground/80 hover:text-foreground hover:bg-secondary/60",
               "transition-all duration-200 active:scale-97 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
               className
             )
           : cn(
               "group relative flex items-center justify-center w-11 h-11 rounded-full",
-              "border border-border/80 bg-card/60 backdrop-blur-sm text-foreground/80",
-              "transition-all duration-200 hover:scale-105 hover:border-border-strong hover:text-foreground hover:bg-muted/60",
+              "border border-border bg-card text-foreground/80",
+              "transition-all duration-200 hover:scale-105 hover:border-border-strong hover:text-foreground hover:bg-secondary/60",
               "active:scale-95 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
               className
             )

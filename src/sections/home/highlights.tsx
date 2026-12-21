@@ -21,10 +21,9 @@ export function HighlightsSection() {
     <section id="highlights" aria-labelledby="highlights-heading" className="mb-14 sm:mb-16">
       <SectionHeader
         title={copy.sections.highlights.title}
-        index={copy.sections.highlights.index}
       />
 
-      <div className="divide-y divide-border/60">
+      <div className="group/spotlight divide-y divide-border/60">
         {highlights.map((item, idx) => {
           const isLink = Boolean(item.link);
           const content = (
@@ -84,7 +83,7 @@ export function HighlightsSection() {
                   delay: idx * 0.06,
                   ease: easeExpoOut,
                 }}
-                className="py-5 first:pt-0 last:pb-0"
+                className="py-5 first:pt-0 last:pb-0 transition-opacity duration-300 [@media(hover:hover)]:group-hover/spotlight:opacity-45 [@media(hover:hover)]:hover:!opacity-100"
               >
                 <Link
                   href={item.link}
@@ -111,7 +110,7 @@ export function HighlightsSection() {
                 delay: idx * 0.06,
                 ease: easeExpoOut,
               }}
-              className="block py-5 first:pt-0 last:pb-0 text-left"
+              className="block py-5 first:pt-0 last:pb-0 text-left transition-opacity duration-300 [@media(hover:hover)]:group-hover/spotlight:opacity-45 [@media(hover:hover)]:hover:!opacity-100"
             >
               {content}
             </motion.div>
