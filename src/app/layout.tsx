@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { fontDisplay, fontSans, fontMono } from "@/lib/fonts";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/providers";
@@ -101,20 +102,18 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <script
-          dangerouslySetInnerHTML={{
-            __html:
-              '(function(){try{if(window.location.pathname==="/"&&!sessionStorage.getItem("prabhath-intro-seen")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.intro="pending";}}catch(e){}})();',
-          }}
-        />
-        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
       <body
+        suppressHydrationWarning
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         className="min-h-screen flex flex-col bg-background text-foreground [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
+        <Script id="intro-loader-init" strategy="beforeInteractive">
+          {`(function(){try{if(window.location.pathname==="/"&&!sessionStorage.getItem("prabhath-intro-seen")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.intro="pending";}}catch(e){}})();`}
+        </Script>
         <Analytics />
         <Providers>
           <SignatureLoader />

@@ -229,64 +229,44 @@ function FullScreenFooter() {
         <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/30 to-transparent pointer-events-none" />
       </motion.div>
 
-      {/* Mobile (< md): Portrait Thorfinn manga-ink cutout over atmospheric sky */}
+      {/* Mobile (< md): Portrait classical marble engraving */}
       <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.03 }}
+        whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         className="md:hidden absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden will-change-[transform,opacity]"
       >
-        {/* Soft atmospheric backlight behind silhouette */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_75%_42%_at_58%_54%,rgba(0,0,0,0.035),transparent_70%)] dark:bg-[radial-gradient(ellipse_75%_42%_at_58%_54%,rgba(255,255,255,0.055),transparent_70%)]"
-        />
-
-        {/* Quiet breathing stillness — rock dissolves cleanly above bottom signature */}
         <motion.div
           animate={
             shouldReduceMotion
               ? undefined
               : {
-                  y: [0, -4, -1, -2.5, 0],
-                  rotate: [0, -0.15, 0.1, -0.08, 0],
+                  y: [0, -5, -1, -3, 0],
+                  scale: [1, 1.012, 1.004, 1.008, 1],
                 }
           }
           transition={{
-            duration: 9.8,
+            duration: 10.5,
             times: [0, 0.28, 0.56, 0.82, 1],
             ease: "easeInOut",
             repeat: Infinity,
           }}
-          style={{ transformOrigin: "75% 85%" }}
-          className="absolute inset-x-0 bottom-[190px] sm:bottom-[215px] flex justify-end will-change-transform"
+          style={{ transformOrigin: "70% 85%" }}
+          className="absolute inset-0 w-full h-full will-change-transform"
         >
-          <div className="relative w-full max-w-[460px] aspect-[736/518]">
-            {/* Light Mode: Ink on paper */}
-            <Image
-              src="/footer/thorfinn-light.webp"
-              alt="Thorfinn sitting on a rock in quiet contemplation"
-              fill
-              priority={false}
-              sizes="100vw"
-              className="object-contain object-bottom opacity-90 dark:hidden pointer-events-none"
-            />
-
-            {/* Dark Mode: Monochrome highlights over night void */}
-            <Image
-              src="/footer/thorfinn-dark.webp"
-              alt="Thorfinn sitting on a rock in quiet contemplation"
-              fill
-              priority={false}
-              sizes="100vw"
-              className="object-contain object-bottom opacity-95 hidden dark:block pointer-events-none"
-            />
-          </div>
+          <Image
+            src="/marbles.jpg"
+            alt="Classical marble statue engraving looking upward"
+            fill
+            priority={false}
+            sizes="100vw"
+            className="object-cover object-bottom invert opacity-80 dark:invert-0 dark:opacity-90 pointer-events-none"
+          />
         </motion.div>
 
         {/* Subtle gradient vignette at bottom for pristine text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/35 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-transparent pointer-events-none" />
       </motion.div>
 
       {/* Interactive Pixel Canvas — constrained strictly over footer */}
