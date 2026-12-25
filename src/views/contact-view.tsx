@@ -39,7 +39,7 @@ export function ContactView({ initialTopic }: ContactViewProps) {
     }));
 
   return (
-    <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-16 flex flex-col">
+    <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-20 sm:pt-24 pb-8 flex flex-col">
       <div className="w-full max-w-2xl mx-auto flex flex-wrap items-center justify-between gap-3 mb-2">
         <Link
           href="/"

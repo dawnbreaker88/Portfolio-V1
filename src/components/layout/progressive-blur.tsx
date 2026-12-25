@@ -41,6 +41,11 @@ export function ProgressiveScrollBlur() {
   const evaluateVisibility = (y: number) => {
     if (typeof window === "undefined") return;
 
+    if (pathname === "/contact") {
+      setVisible(false);
+      return;
+    }
+
     const doc = document.documentElement;
     // Only show when page has scrollable content below the viewport
     if (doc.scrollHeight <= window.innerHeight + 80) {

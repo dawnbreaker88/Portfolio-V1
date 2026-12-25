@@ -230,44 +230,19 @@ function FullScreenFooter() {
       </motion.div>
 
       {/* Mobile (< md): Portrait classical marble engraving */}
-      <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.03 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="md:hidden absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden will-change-[transform,opacity]"
-      >
-        <motion.div
-          animate={
-            shouldReduceMotion
-              ? undefined
-              : {
-                  y: [0, -5, -1, -3, 0],
-                  scale: [1, 1.012, 1.004, 1.008, 1],
-                }
-          }
-          transition={{
-            duration: 10.5,
-            times: [0, 0.28, 0.56, 0.82, 1],
-            ease: "easeInOut",
-            repeat: Infinity,
-          }}
-          style={{ transformOrigin: "70% 85%" }}
-          className="absolute inset-0 w-full h-full will-change-transform"
-        >
-          <Image
-            src="/marbles.jpg"
-            alt="Classical marble statue engraving looking upward"
-            fill
-            priority={false}
-            sizes="100vw"
-            className="object-cover object-bottom invert opacity-80 dark:invert-0 dark:opacity-90 pointer-events-none"
-          />
-        </motion.div>
+      <div className="md:hidden absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
+        <Image
+          src="/marbles.jpg"
+          alt="Classical marble statue engraving looking upward"
+          fill
+          priority={false}
+          sizes="100vw"
+          className="object-cover object-bottom invert opacity-80 dark:invert-0 dark:opacity-90 pointer-events-none"
+        />
 
         {/* Subtle gradient vignette at bottom for pristine text legibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-transparent pointer-events-none" />
-      </motion.div>
+      </div>
 
       {/* Interactive Pixel Canvas — constrained strictly over footer */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-[1] overflow-hidden">
