@@ -1,0 +1,21 @@
+:root {
+  --black: #000;
+  --white: #fff;
+
+  /* The card */
+  --paper: #f1f0ee;
+  --ink: #151515;
+  --ink-quiet: #6c6c6c;
+  --hairline: #dedcd8;
+
+  /* The leather and the room */
+  --leather-lit: #171717;
+  --ground: #0b0b0b;
+
+  --font: var(--font-sans), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --regular: 400;
+  --strong: 560;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --radius: 18px;
+}

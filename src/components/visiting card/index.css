@@ -1,0 +1,604 @@
+.vc-root,
+.vc-root *,
+.vc-root *::before,
+.vc-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.vc-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 580px;
+  font: var(--regular) 14px/1.45 var(--font);
+  font-variation-settings: 'wght' 400;
+  color: #8b8b8b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+.vc-root[data-standalone='true'] {
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  background: var(--black);
+}
+
+.vc-root button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.vc-root a {
+  color: inherit;
+  text-decoration: none;
+}
+.vc-root ul {
+  list-style: none;
+  padding: 0;
+}
+.vc-root :focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 3px;
+}
+
+/* ---------------- the room ---------------- */
+
+.vc-root .scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 580px;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.vc-root .scene > * {
+  position: absolute;
+}
+
+.vc-root .ground {
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(62% 34% at 50% 74%, #1a1a1a 0%, #111111 38%, #070707 70%, #000 100%),
+    var(--black);
+}
+.vc-root[data-transparent='true'] .ground {
+  background: transparent;
+}
+.vc-root[data-transparent='true'] .lamp {
+  display: none;
+}
+
+.lamp {
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 900px;
+  height: 900px;
+  transform-origin: 0 0;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02) 45%, transparent 70%);
+  pointer-events: none;
+}
+
+.veil {
+  z-index: 10;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+}
+
+.darkness {
+  z-index: 11;
+  inset: -20%;
+  background: #000;
+  pointer-events: none;
+}
+
+/* ---------------- the wallet ---------------- */
+
+.wallet {
+  position: absolute;
+  left: calc(50% - var(--wallet-w) / 2);
+  width: var(--wallet-w);
+  transform-origin: 50% 85%;
+  pointer-events: none;
+}
+
+.wallet-back {
+  z-index: 2;
+  top: var(--panel-top);
+  height: calc(var(--wallet-bottom) - var(--panel-top));
+}
+.wallet-front {
+  z-index: 6;
+  top: var(--lip);
+  height: calc(var(--wallet-bottom) - var(--lip));
+}
+.soft-wallet {
+  z-index: 7;
+  inset: 0;
+  pointer-events: none;
+}
+.soft-inner {
+  position: absolute;
+  inset: 0;
+  filter: blur(5px);
+}
+
+.leather {
+  position: absolute;
+  inset: 0;
+  background-color: #080808;
+  background-image:
+    radial-gradient(115% 85% at 16% -8%, rgba(255, 255, 255, 0.115) 0%, rgba(255, 255, 255, 0.028) 36%, rgba(0, 0, 0, 0.3) 74%, rgba(0, 0, 0, 0.6) 100%),
+    url('./assets/leather.webp');
+  background-size: cover, cover;
+  background-position: center, 42% 34%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.075),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+    inset 0 0 26px rgba(0, 0, 0, 0.6);
+}
+.panel {
+  border-radius: 15px;
+}
+/* the painted edge: a burnished band just inside the rim, lit on its top and left */
+.leather::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.05),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.pocket {
+  border-radius: 0 0 15px 15px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -14px 26px rgba(0, 0, 0, 0.5),
+    inset 0 0 30px rgba(0, 0, 0, 0.45);
+}
+.pocket-flex {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+/* stitching: a thread that is lit on one side, with a shadow on the other */
+.stitch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.stitch path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 1.35;
+}
+.stitch path:nth-child(1),
+.stitch .stitch-dark {
+  stroke: rgba(0, 0, 0, 0.9);
+}
+.stitch path:nth-child(2),
+.stitch .stitch-light {
+  stroke: rgba(255, 255, 255, 0.085);
+}
+.pocket-edge {
+  stroke: rgba(0, 0, 0, 0.5) !important;
+}
+.pocket-lip-light {
+  stroke: rgba(255, 255, 255, 0.13) !important;
+}
+
+/* the inside of the pocket: only ever seen around the card */
+.lining {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 0;
+  height: calc(var(--lip) - var(--panel-top));
+  background: linear-gradient(180deg, #050505 0%, #0a0a0a 60%, #000 100%);
+  border-radius: 12px 12px 0 0;
+  box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.9);
+}
+
+.wallet-shadow {
+  z-index: 1;
+  left: calc(50% - var(--wallet-w) * 0.78);
+  width: calc(var(--wallet-w) * 1.56);
+  top: calc(var(--panel-top) - 40px);
+  height: calc(var(--wallet-bottom) - var(--panel-top) + 110px);
+  background:
+    radial-gradient(50% 44% at 50% 60%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.62) 46%, transparent 74%),
+    radial-gradient(44% 15% at 50% 91%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.72) 42%, transparent 74%);
+}
+
+/* ---------------- the card ---------------- */
+
+.card {
+  left: calc(50% - var(--W) / 2);
+  top: var(--top-open);
+  width: var(--W);
+  height: var(--H);
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  border-radius: var(--radius);
+  outline: none;
+  cursor: default;
+}
+.card:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 8px;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(148deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 32%, rgba(0, 0, 0, 0.03) 76%, rgba(0, 0, 0, 0.06) 100%),
+    url('./assets/paper.webp');
+  background-size: cover, cover;
+  color: var(--ink);
+}
+.front {
+  transform: translateZ(2px);
+}
+.back {
+  transform: rotateY(180deg) translateZ(2px);
+}
+
+/* the thickness of the stock: stacked rounded slices so corners stay smooth at any angle */
+.card-edge {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.edge-slice {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #d5d3cd;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+/* the cut edge of the paper: a hairline of light on the rim, no matter which way the card faces */
+.face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 1.5px 1.5px 0 0 rgba(255, 255, 255, 0.35),
+    inset -1px -1px 0 0 rgba(0, 0, 0, 0.06),
+    inset 0 0 18px rgba(0, 0, 0, 0.05);
+  pointer-events: none;
+}
+
+.card-shadow {
+  z-index: 8;
+  left: calc(50% - var(--W) / 2);
+  top: var(--top-open);
+  width: var(--W);
+  height: var(--H);
+  border-radius: var(--radius);
+  background: radial-gradient(58% 62% at 44% 56%, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.5) 54%, transparent 80%);
+  pointer-events: none;
+}
+
+/* ---------------- what is printed on the card ---------------- */
+
+.face-inner {
+  position: absolute;
+  inset: 0;
+  padding: 7.5% 9.2% 8%;
+  display: flex;
+  flex-direction: column;
+}
+.guilloche {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: 0;
+}
+.front-head,
+.links,
+.back-stage,
+.back-footer {
+  position: relative;
+  z-index: 1;
+}
+.front-inner {
+  justify-content: space-between;
+}
+
+.sig {
+  width: 88%;
+  margin-top: 0;
+  touch-action: none;
+}
+.sig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.who {
+  margin-top: 3.4%;
+}
+.who-name {
+  font-size: 13px;
+  font-variation-settings: 'wght' 560;
+  letter-spacing: 0.015em;
+  color: var(--ink);
+}
+.who-line {
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  color: var(--ink-quiet);
+  margin-top: 1px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: auto;
+}
+.row {
+  position: relative;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+.row:first-child {
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+.row-mask {
+  overflow: hidden;
+}
+.row-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0 8px;
+  min-height: 36px;
+  font-size: 11px;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  will-change: transform;
+}
+.row-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.row-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: var(--ink-quiet);
+  opacity: 0.8;
+}
+.row-label {
+  font-variation-settings: 'wght' 560;
+}
+.row-text {
+  color: var(--ink-quiet);
+  font-size: 10.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  opacity: 0.55;
+}
+
+/* the back */
+.back-inner {
+  justify-content: space-between;
+}
+.back-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 6%;
+}
+.code {
+  width: 44%;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(241, 240, 238, 0.96);
+  border: 1px solid rgba(21, 21, 21, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+.code svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.back-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(21, 21, 21, 0.14);
+  font-size: 11px;
+  font-variation-settings: 'wght' 560;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  background: rgba(241, 240, 238, 0.72);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.share-btn:hover,
+.share-btn:focus-visible {
+  border-color: rgba(21, 21, 21, 0.35);
+  background: rgba(255, 255, 255, 0.55);
+}
+.share-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--ink-quiet);
+}
+
+/* ---------------- controls ---------------- */
+
+.controls {
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.controls-top {
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  left: 16px;
+  right: 16px;
+  pointer-events: none;
+}
+.controls-top button {
+  pointer-events: auto;
+}
+.controls-bottom {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 3.2%);
+  left: 0;
+  right: 0;
+  justify-content: center;
+  gap: 26px;
+}
+.controls button {
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s var(--ease);
+}
+.controls button:hover,
+.controls button:focus-visible {
+  color: rgba(255, 255, 255, 0.85);
+}
+.controls .quiet[aria-pressed='true'] {
+  color: rgba(255, 255, 255, 0.85);
+}
+.vc-root[data-transparent='true'] .controls button {
+  color: var(--muted-foreground, rgba(128, 128, 128, 0.8));
+}
+.vc-root[data-transparent='true'] .controls button:hover,
+.vc-root[data-transparent='true'] .controls button:focus-visible,
+.vc-root[data-transparent='true'] .controls .quiet[aria-pressed='true'] {
+  color: var(--foreground, #151515);
+}
+
+/* the whole wallet is one target while the card is in it */
+.take {
+  z-index: 6;
+  left: calc(50% - var(--wallet-w) / 2);
+  top: var(--card-top);
+  width: var(--wallet-w);
+  height: calc(var(--wallet-bottom) - var(--card-top));
+  border-radius: 16px;
+  cursor: grab;
+}
+.take:active {
+  cursor: grabbing;
+}
+
+/* ---------------- debug ---------------- */
+
+.dbg {
+  z-index: 30;
+  top: 8px;
+  right: 8px;
+  width: 214px;
+  max-height: calc(100% - 16px);
+  overflow: auto;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  font: 10px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #bbb;
+  /* The panel must not stand between a finger and the card. Only the sliders take a touch. */
+  pointer-events: none;
+}
+.dbg input {
+  pointer-events: auto;
+}
+.dbg-title {
+  color: #fff;
+  margin-bottom: 4px;
+}
+.dbg-row {
+  display: grid;
+  grid-template-columns: 62px 1fr 34px;
+  align-items: center;
+  gap: 6px;
+}
+.dbg-row input {
+  width: 100%;
+  accent-color: #fff;
+  height: 14px;
+}
+.dbg-row b {
+  text-align: right;
+  font-weight: 400;
+  color: #eee;
+}
+
+/* ---------------- preferences ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .controls button,
+  .lamp {
+    transition: none;
+  }
+  .soft-inner {
+    filter: none;
+  }
+}
