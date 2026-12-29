@@ -135,7 +135,7 @@ export function HomeView({
       <IconPillNav />
 
       {/* Universal Banner: visible in both dark mode and white theme with hourly rotation */}
-      <div className="w-full overflow-hidden max-h-[600px] opacity-100 pointer-events-auto">
+      <div className="relative w-full overflow-hidden max-h-[600px] opacity-100 pointer-events-auto">
         <AnimatePresence mode="wait">
           <motion.div
             key={`${isDark ? "dark" : "white"}-${currentBanner.id}`}
@@ -147,6 +147,23 @@ export function HomeView({
             <Banner active={currentBanner.active} fit={currentBanner.fit} />
           </motion.div>
         </AnimatePresence>
+
+        {/* Soft atmospheric fade + seamless upward-curving arch into main content */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-28 sm:h-36 bg-gradient-to-t from-background via-background/50 to-transparent"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 72"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 -bottom-px z-[3] w-full h-10 sm:h-14 md:h-16"
+        >
+          <path
+            d="M0,72 Q720,0 1440,72 L1440,72 L0,72 Z"
+            className="fill-background"
+          />
+        </svg>
       </div>
 
       <motion.main

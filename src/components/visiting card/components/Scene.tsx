@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
 import { LazyMotion, domAnimation, useTransform } from 'motion/react'
 import * as m from 'motion/react-m'
 import { card as defaultConfig, type CardConfig } from '../card.config'
-import { CardContext, useCard, useCardMachine } from '../useCardMachine'
+import { CardContext, useCard, useCardMachine, type State } from '../useCardMachine'
 import { clamp } from '../path'
 import { sound } from '../lib/sound'
 import { tiltState } from '../lib/tilt'
@@ -18,11 +18,12 @@ export interface SceneProps {
   config?: Partial<CardConfig>
   standalone?: boolean
   transparent?: boolean
+  onStateChange?: (state: State) => void
   className?: string
   style?: CSSProperties
 }
 
-export function Scene({ config: overrides, standalone = false, transparent = !standalone, className, style }: SceneProps = {}) {
+export function Scene({ config: overrides, standalone = false, transparent = !standalone, onStateChange, className, style }: SceneProps = {}) {
   const merged = useMemo<CardConfig>(
     () => ({
       ...defaultConfig,
@@ -95,6 +96,10 @@ export function Scene({ config: overrides, standalone = false, transparent = !st
       window.removeEventListener('keydown', key, { capture: true })
     }
   }, [card])
+
+  useEffect(() => {
+    onStateChange?.(state)
+  }, [state, onStateChange])
 
   // Focus follows the card, so the keyboard never lands on nothing.
   useEffect(() => {

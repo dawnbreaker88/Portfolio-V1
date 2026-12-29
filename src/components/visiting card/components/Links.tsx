@@ -1,18 +1,9 @@
 import { useRef } from 'react'
-import Image from 'next/image'
 import { animate, useMotionValue } from 'motion/react'
 import * as m from 'motion/react-m'
 import { shown, type CardConfig } from '../card.config'
 import { ease, springs, time } from '../motion'
 import { useCard } from '../useCardMachine'
-import { socials } from '@/data/socials'
-import { Icon as SharedIcon } from '@/components/shared/icon'
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from '@/components/ui/hover-card'
-import { cn } from '@/lib/utils'
 
 interface Row {
   label: string
@@ -82,118 +73,31 @@ function Link({ row, index }: { row: Row; index: number }) {
   const { told } = useCard()
   const rule = useRef<HTMLSpanElement>(null)
   const drawn = useMotionValue(0)
-  const social = socials.find((s) => s.name.toLowerCase() === row.label.toLowerCase())
-  const profile = social?.profile
 
   const draw = () => animate(drawn, 1, { duration: time.hairline, ease })
-
-  const anchor = (
-    <m.a
-      className="row-inner"
-      href={row.href}
-      target={row.href.startsWith('mailto:') ? undefined : '_blank'}
-      rel="noopener noreferrer"
-      onPointerDown={draw}
-      onFocus={draw}
-      whileTap={{ y: 1 }}
-      transition={{ type: 'spring', ...springs.press }}
-      initial={{ y: 14, opacity: 0 }}
-      animate={told ? { y: 0, opacity: 1 } : { y: 14, opacity: 0 }}
-      style={{ transitionDelay: `${index * time.textGap}s` }}
-    >
-      <span className="row-left">
-        <Icon label={row.label} />
-        <span className="row-label">{row.label}</span>
-      </span>
-      <span className="row-text">{row.text}</span>
-    </m.a>
-  )
 
   return (
     <li className="row">
       <div className="row-mask">
-        {profile && social ? (
-          <HoverCard>
-            <HoverCardTrigger delay={100} closeDelay={100} render={anchor} />
-            <HoverCardContent
-              side="right"
-              align="center"
-              sideOffset={16}
-              className={cn(
-                'w-[320px] p-5 rounded-2xl bg-card border border-border-strong',
-                'shadow-[0_12px_40px_rgb(0_0_0/0.35)] z-50 text-left outline-hidden select-none',
-                '[@media(hover:none)]:hidden',
-                'duration-150 ease-out origin-(--transform-origin)',
-                'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-[0.96] data-open:slide-in-from-left-1.5',
-                'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-[0.96] data-closed:duration-100',
-                'motion-reduce:data-open:slide-in-from-left-0 motion-reduce:data-open:zoom-in-100 motion-reduce:data-closed:zoom-out-100'
-              )}
-            >
-              <div className="flex flex-col">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="relative size-14 rounded-full overflow-hidden border border-border/80 shrink-0 bg-muted/60 flex items-center justify-center">
-                      {profile.avatar ? (
-                        <Image
-                          src={profile.avatar}
-                          alt={profile.name}
-                          fill
-                          sizes="56px"
-                          className="object-cover"
-                        />
-                      ) : (
-                        <div className="flex items-center justify-center size-full bg-muted/80 text-foreground">
-                          <SharedIcon name={social.icon} size={24} />
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex flex-col min-w-0">
-                      <span className="font-sans text-base font-medium text-foreground truncate">
-                        {profile.name}
-                      </span>
-                      <span className="font-mono text-[13px] text-muted-foreground truncate">
-                        {profile.handle}
-                      </span>
-                    </div>
-                  </div>
-
-                  <SharedIcon
-                    name={social.icon}
-                    size={16}
-                    className="text-muted-foreground/80 shrink-0 mt-0.5"
-                  />
-                </div>
-
-                {profile.bio && (
-                  <p className="font-sans text-sm text-muted-foreground line-clamp-3 leading-relaxed mt-3.5">
-                    {profile.bio}
-                  </p>
-                )}
-
-                {profile.location && (
-                  <div className="mt-3 flex items-center gap-1.5 text-muted-foreground font-mono text-[13px]">
-                    <SharedIcon name={profile.locationIcon || 'lucide:map-pin'} size={14} className="shrink-0" />
-                    <span>{profile.location}</span>
-                  </div>
-                )}
-
-                {profile.stats && profile.stats.length > 0 && (
-                  <div className="mt-4 pt-4 border-t border-border-strong/40 flex items-center gap-6">
-                    {profile.stats.map((stat, idx) => (
-                      <div key={idx} className="flex items-baseline gap-1.5 font-mono text-[13px]">
-                        <span className="font-medium text-foreground">{stat.value}</span>
-                        <span className="text-muted-foreground">{stat.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </HoverCardContent>
-          </HoverCard>
-        ) : (
-          anchor
-        )}
+        <m.a
+          className="row-inner"
+          href={row.href}
+          target={row.href.startsWith('mailto:') ? undefined : '_blank'}
+          rel="noopener noreferrer"
+          onPointerDown={draw}
+          onFocus={draw}
+          whileTap={{ y: 1 }}
+          transition={{ type: 'spring', ...springs.press }}
+          initial={{ y: 14, opacity: 0 }}
+          animate={told ? { y: 0, opacity: 1 } : { y: 14, opacity: 0 }}
+          style={{ transitionDelay: `${index * time.textGap}s` }}
+        >
+          <span className="row-left">
+            <Icon label={row.label} />
+            <span className="row-label">{row.label}</span>
+          </span>
+          <span className="row-text">{row.text}</span>
+        </m.a>
       </div>
       <m.span className="row-rule" ref={rule} style={{ scaleX: drawn }} aria-hidden="true" />
     </li>

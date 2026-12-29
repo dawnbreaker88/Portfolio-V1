@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useSyncExternalStore } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { VisitingCard } from "@/components/visiting card";
 import { Icon } from "@/components/shared/icon";
+import SquigglyArrow from "@/components/ui/squiggle-arrow";
 import { copy } from "@/data/copy";
 import { site } from "@/data/site";
 import { socials } from "@/data/socials";
+import { cn } from "@/lib/utils";
 
 export type ContactViewProps = {
   initialTopic?: string;
@@ -21,6 +23,8 @@ export function ContactView({ initialTopic }: ContactViewProps) {
     () => true,
     () => false
   );
+  const [cardState, setCardState] = useState<string>("loading");
+  const showPullHint = cardState === "loading" || cardState === "closed";
   const emailItem = socials.find((s) => s.name === "Email");
   const emailAddress = emailItem?.handle || "vankaprabhath@gmail.com";
 
@@ -68,20 +72,43 @@ export function ContactView({ initialTopic }: ContactViewProps) {
         )}
       </div>
 
-      <div className="w-full h-[600px] sm:h-[660px] flex items-center justify-center">
+      <div className="relative w-full h-[600px] sm:h-[660px] flex items-center justify-center">
         {mounted && (
-          <VisitingCard
-            transparent
-            standalone={false}
-            config={{
-              name: site.name,
-              line: site.identities[0]?.title || site.tagline,
-              site: site.url,
-              email: emailAddress,
-              links: cardLinks,
-            }}
-            className="w-full h-full"
-          />
+          <>
+            <div
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none select-none absolute top-[11%] sm:top-[13%] left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 transition-all duration-300",
+                showPullHint ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
+              )}
+            >
+              <span className="font-mono text-[11px] sm:text-xs text-muted-foreground tracking-wide whitespace-nowrap">
+                pull the card from wallet
+              </span>
+              <SquigglyArrow
+                direction="up"
+                variant="smooth"
+                width={56}
+                height={46}
+                strokeWidth={3}
+                className="text-foreground/65"
+              />
+            </div>
+
+            <VisitingCard
+              transparent
+              standalone={false}
+              onStateChange={setCardState}
+              config={{
+                name: site.name,
+                line: site.identities[0]?.title || site.tagline,
+                site: site.url,
+                email: emailAddress,
+                links: cardLinks,
+              }}
+              className="w-full h-full"
+            />
+          </>
         )}
       </div>
     </main>
